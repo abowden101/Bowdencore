@@ -1,4 +1,4 @@
-// BowdenCore v3 — bowdencore.com · shared site JS
+// BowdenCore v4 — bowdencore.com · shared site JS
 (function () {
     "use strict";
 
@@ -34,13 +34,22 @@
                 toggle.setAttribute("aria-expanded", "false");
             });
         });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && header.classList.contains("nav-open")) {
+                header.classList.remove("nav-open");
+                toggle.setAttribute("aria-expanded", "false");
+                toggle.focus();
+            }
+        });
     }
 
     /* ---------- Active nav link ---------- */
-    var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    var cleanPath = location.pathname.replace(/\/+$/, "");
+    var page = (cleanPath.split("/").pop() || "").toLowerCase();
     document.querySelectorAll(".nav-links a").forEach(function (a) {
         var href = (a.getAttribute("href") || "").toLowerCase();
-        if (href === page || (page === "" && href === "index.html")) {
+        var isHome = (page === "" || page === "index.html") && (href === "/" || href === "index.html");
+        if (isHome || (page !== "" && href === page)) {
             a.setAttribute("aria-current", "page");
         }
     });
@@ -53,10 +62,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
-    /* ---------- Count-up metrics ----------
-       Final values live in the HTML, so the numbers are correct even
-       with JS disabled or before the section scrolls into view.
-       JS only animates from 0 once the element is actually visible. */
+    /* ---------- Count-up metrics ---------- */
     var cio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
             if (!e.isIntersecting) return;
@@ -102,13 +108,12 @@
         if (STRIPE_AUDIT_URL) {
             btn.setAttribute("href", STRIPE_AUDIT_URL);
             btn.setAttribute("target", "_blank");
-            btn.setAttribute("rel", "noopener");
+            btn.setAttribute("rel", "noopener noreferrer");
         } else if (CALENDLY_AUDIT_URL) {
             btn.setAttribute("href", CALENDLY_AUDIT_URL);
             btn.setAttribute("target", "_blank");
-            btn.setAttribute("rel", "noopener");
+            btn.setAttribute("rel", "noopener noreferrer");
         }
-        // else: default href points at contact.html (set in markup)
     });
 
     /* ---------- Calendly booking links (contact page) ---------- */
@@ -116,7 +121,7 @@
         if (CALENDLY_AUDIT_URL.indexOf("https://") === 0) {
             a.setAttribute("href", CALENDLY_AUDIT_URL);
             a.setAttribute("target", "_blank");
-            a.setAttribute("rel", "noopener");
+            a.setAttribute("rel", "noopener noreferrer");
         }
     });
 
@@ -126,7 +131,6 @@
     var status = document.getElementById("form-status");
     var submitBtn = document.getElementById("form-submit");
 
-    // Preselect the audit interest when arriving from an audit CTA (?interest=audit)
     try {
         var params = new URLSearchParams(location.search);
         if (params.get("interest") === "audit") {

@@ -1,39 +1,36 @@
 # BowdenCore — bowdencore.com
 
-UniFi-native Managed Network Services for Central Florida small businesses,
-dental practices, and medical offices.
+Engineer-led, UniFi-native Managed Network Services for Greater Orlando small businesses, dental & medical practices, legal firms, and CPA offices.
 
 ## Site structure
 
-Pure HTML/CSS/JS — no build step. Served by GitHub Pages.
+Pure HTML, CSS, and vanilla JavaScript — no build step. Hosted on GitHub Pages at `https://bowdencore.com`.
 
-- `index.html` — home: hero, trust strip, differentiator, stages preview, audit CTA
-- `services.html` — Stage 1 (UniFi Foundation) + Stage 2 (NGFW security & compliance)
-- `about.html` — mission, UniFi technology philosophy, credentials
-- `portfolio.html` — industries served, illustrative example engagement
-- `contact.html` — $97 Network Health Check + lead form
-- `style.css`, `main.js` — shared stylesheet and scripts
-- `assets/` — site imagery (`hero-closet.jpg`, `office-rack.jpg`)
-- `favicon.svg`, `og-image.jpg` — brand assets
+- `index.html` — Home: value proposition, Orlando SMB verticals, Stage 1 & Stage 2 overview, core technology stack, $97 Network Health Check CTA
+- `services.html` — Stage 1 (UniFi Foundation) and Stage 2 (NGFW Security & Compliance) architecture and comparison
+- `proof.html` — Orlando SMB architecture playbooks, closet standards, and delivery guarantees
+- `about.html` — Founder background, engineering philosophy, education & certification tracks
+- `contact.html` — $97 Network Health Check workflow, Calendly scheduler, Formspree contact form, Orlando service area, FAQ
+- `privacy.html` & `terms.html` — Privacy Policy and Terms of Service
+- `404.html` — Custom branded 404 page
+- `style.css`, `main.js` — Shared dark design system and interactive scripts
+- `assets/` — Site photography and partner SVG icons
+- `favicon.svg`, `og-image.jpg` — Brand and social assets
+- `sitemap.xml`, `robots.txt`, `CNAME` — SEO and GitHub Pages custom domain config
 
-## Lead form
+## Live integrations
 
-The contact form posts to Formspree (`xqpeqgew`, configured in `main.js`).
-Submissions are tagged with the site origin and a subject line.
-
-## Paid audit checkout
-
-Set `STRIPE_AUDIT_URL` in `main.js` to a Stripe Payment Link for the $97
-Health Check. Until then, audit CTAs route to `contact.html?interest=audit`.
+- **Stripe Payment Link ($97 Network Health Check):** Configured via `STRIPE_AUDIT_URL` in `main.js`.
+- **Calendly Scheduling:** Embedded on `contact.html` with a direct new-tab fallback button (`CALENDLY_AUDIT_URL` in `main.js`).
+- **Formspree Contact Form:** Configured via `FORMSPREE_ID` (`xqpeqgew`) in `main.js`.
 
 ## Local preview
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## mcp-assistant/
+## License
 
-Separate local project (FastAPI + Ollama assistant). Not part of the website.
-See `mcp-assistant/README.md`.
+Proprietary — © BowdenCore. All rights reserved.
