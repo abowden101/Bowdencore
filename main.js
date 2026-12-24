@@ -1,4 +1,4 @@
-// BowdenCore v4 — bowdencore.com · shared site JS
+// BowdenCore v5, bowdencore.com, shared site JS
 (function () {
     "use strict";
 
@@ -150,14 +150,14 @@
             return;
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            status.textContent = "That email address doesn\u2019t look right \u2014 mind checking it?";
+            status.textContent = "That email address doesn\u2019t look right. Mind checking it?";
             status.className = "form-status error";
             return;
         }
         var data = {};
         new FormData(form).forEach(function (v, k) { data[k] = v; });
         data.site = "bowdencore.com";
-        data._subject = "New BowdenCore lead \u2014 " + data.company;
+        data._subject = "New BowdenCore lead: " + data.company;
 
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending\u2026";
@@ -167,7 +167,7 @@
             body: JSON.stringify(data)
         }).then(function (res) {
             if (!res.ok) throw new Error("send failed");
-            status.textContent = "Thanks \u2014 your request is in. We\u2019ll be in touch within one business day.";
+            status.textContent = "Thanks, your request is in. We\u2019ll be in touch within one business day.";
             status.className = "form-status ok";
             form.reset();
         }).catch(function () {
