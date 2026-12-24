@@ -432,6 +432,8 @@ strong { color: var(--text); font-weight: 600; }
 }
 .calendly-bar p { font-size: .94rem; margin: 0; color: var(--on-black-body); }
 .calendly-bar strong { color: var(--gold-bright) !important; }
+.calendly-bar .btn-ghost { color: var(--on-black); border-color: var(--gold-line); }
+.calendly-bar .btn-ghost:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
 .calendly-inline-widget { min-width: 320px; height: 680px; }
 .lead-form { margin-top: 48px; padding: 36px; border: 1px solid var(--line-light); border-top: 3px solid var(--gold); border-radius: var(--radius); background: var(--white); box-shadow: 0 14px 36px rgba(28, 27, 25, .07); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
